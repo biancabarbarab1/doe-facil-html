@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doe Fácil - Conectando quem doa com quem precisa</title>
+    <meta name="description" content="Conectamos empresas comprometidas com pessoas que realmente precisam. Doar nunca foi tão simples, seguro e transparente.">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Styles -->
+    <style>
+        :root {
+            /* Core Colors - Green & Blue Theme */
+            --background: 210 20% 98%;
+            --foreground: 210 40% 8%;
+            --card: 210 20% 99%;
+            --card-foreground: 210 40% 15%;
+            --primary: 142 76% 36%;
+            --primary-foreground: 355 100% 97%;
+            --primary-hover: 142 76% 32%;
+            --secondary: 210 80% 50%;
+            --secondary-foreground: 210 100% 98%;
+            --secondary-hover: 210 80% 45%;
+            --muted: 210 40% 96%;
+            --muted-foreground: 210 40% 46%;
+            --accent: 210 40% 94%;
+            --accent-foreground: 210 40% 11%;
+            --border: 210 40% 88%;
+            --input: 210 40% 88%;
+            --ring: 142 76% 36%;
+
+            /* Beautiful Gradients */
+            --gradient-primary: linear-gradient(135deg, hsl(142 76% 36%), hsl(142 76% 50%));
+            --gradient-secondary: linear-gradient(135deg, hsl(210 80% 50%), hsl(210 80% 65%));
+            --gradient-hero: linear-gradient(135deg, hsl(142 76% 36%), hsl(210 80% 50%));
+            --gradient-subtle: linear-gradient(180deg, hsl(210 20% 98%), hsl(210 40% 96%));
+
+            /* Enhanced Shadows */
+            --shadow-soft: 0 2px 8px -2px hsl(210 40% 8% / 0.08);
+            --shadow-medium: 0 4px 16px -4px hsl(210 40% 8% / 0.12);
+            --shadow-strong: 0 8px 32px -8px hsl(142 76% 36% / 0.3);
+
+            /* Smooth Transitions */
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-spring: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .dark {
+            --background: 210 50% 6%;
+            --foreground: 210 40% 98%;
+            --card: 210 50% 8%;
+            --card-foreground: 210 40% 95%;
+            --primary: 142 76% 45%;
+            --primary-foreground: 210 40% 8%;
+            --primary-hover: 142 76% 50%;
+            --secondary: 210 80% 60%;
+            --secondary-foreground: 210 40% 8%;
+            --secondary-hover: 210 80% 65%;
+            --muted: 210 50% 12%;
+            --muted-foreground: 210 40% 65%;
+            --accent: 210 50% 12%;
+            --accent-foreground: 210 40% 95%;
+            --border: 210 50% 18%;
+            --input: 210 50% 18%;
+            --ring: 142 76% 45%;
+
+            /* Dark Mode Gradients */
+            --gradient-primary: linear-gradient(135deg, hsl(142 76% 45%), hsl(142 76% 60%));
+            --gradient-secondary: linear-gradient(135deg, hsl(210 80% 60%), hsl(210 80% 75%));
+            --gradient-hero: linear-gradient(135deg, hsl(142 76% 45%), hsl(210 80% 60%));
+            --gradient-subtle: linear-gradient(180deg, hsl(210 50% 6%), hsl(210 50% 10%));
+
+            /* Dark Mode Shadows */
+            --shadow-soft: 0 2px 8px -2px hsl(210 50% 4% / 0.4);
+            --shadow-medium: 0 4px 16px -4px hsl(210 50% 4% / 0.6);
+            --shadow-strong: 0 8px 32px -8px hsl(142 76% 45% / 0.4);
+        }
+
+        * {
+            border-color: hsl(var(--border));
+        }
+
+        body {
+            background-color: hsl(var(--background));
+            color: hsl(var(--foreground));
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-weight: 500;
+        }
+
+        .bg-gradient-primary {
+            background: var(--gradient-primary);
+        }
+        .bg-gradient-secondary {
+            background: var(--gradient-secondary);
+        }
+        .bg-gradient-hero {
+            background: var(--gradient-hero);
+        }
+        .bg-gradient-subtle {
+            background: var(--gradient-subtle);
+        }
+        
+        .shadow-soft {
+            box-shadow: var(--shadow-soft);
+        }
+        .shadow-medium {
+            box-shadow: var(--shadow-medium);
+        }
+        .shadow-strong {
+            box-shadow: var(--shadow-strong);
+        }
+        
+        .transition-smooth {
+            transition: var(--transition-smooth);
+        }
+        .transition-spring {
+            transition: var(--transition-spring);
+        }
+
+        /* Beautiful Animations */
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+        
+        .animate-scale-in {
+            animation: scaleIn 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Custom Button Styles */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            white-space: nowrap;
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+        }
+
+        .btn:focus-visible {
+            outline: 2px solid hsl(var(--ring));
+            outline-offset: 2px;
+        }
+
+        .btn:disabled {
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
+        .btn-primary {
+            background-color: hsl(var(--primary));
+            color: hsl(var(--primary-foreground));
+            box-shadow: var(--shadow-soft);
+        }
+
+        .btn-primary:hover {
+            background-color: hsl(var(--primary-hover));
+            box-shadow: var(--shadow-medium);
+        }
+
+        .btn-hero {
+            background: var(--gradient-hero);
+            color: white;
+            font-weight: 600;
+        }
+
+        .btn-hero:hover {
+            box-shadow: var(--shadow-strong);
+            transform: scale(1.05);
+            transition: var(--transition-spring);
+        }
+
+        .btn-gradient {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .btn-gradient:hover {
+            box-shadow: var(--shadow-medium);
+            transform: scale(1.05);
+            transition: var(--transition-spring);
+        }
+
+        .btn-outline {
+            border: 1px solid hsl(var(--input));
+            background-color: hsl(var(--background));
+            color: hsl(var(--foreground));
+        }
+
+        .btn-outline:hover {
+            background-color: hsl(var(--accent));
+            color: hsl(var(--accent-foreground));
+        }
+
+        .btn-secondary {
+            background-color: hsl(var(--secondary));
+            color: hsl(var(--secondary-foreground));
+            box-shadow: var(--shadow-soft);
+        }
+
+        .btn-secondary:hover {
+            background-color: hsl(var(--secondary-hover));
+            box-shadow: var(--shadow-medium);
+        }
+
+        .btn-lg {
+            height: 2.75rem;
+            border-radius: 0.375rem;
+            padding: 1rem 2rem;
+            font-size: 1.125rem;
+        }
+
+        /* Custom Card Styles */
+        .card {
+            background-color: hsl(var(--card));
+            color: hsl(var(--card-foreground));
+            border: 1px solid hsl(var(--border));
+            border-radius: 0.75rem;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .text-primary {
+            color: hsl(var(--primary));
+        }
+
+        .text-secondary {
+            color: hsl(var(--secondary));
+        }
+
+        .text-muted-foreground {
+            color: hsl(var(--muted-foreground));
+        }
+
+        .text-foreground {
+            color: hsl(var(--foreground));
+        }
+
+        .bg-gradient-text {
+            background: var(--gradient-hero);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+
+        .border-primary {
+            border-color: hsl(var(--primary));
+        }
+
+        .border-secondary {
+            border-color: hsl(var(--secondary));
+        }
+
+        .hover-primary:hover {
+            background-color: hsl(var(--primary));
+            color: white;
+        }
+
+        .hover-secondary:hover {
+            background-color: hsl(var(--secondary));
+            color: white;
+        }
+
+        /* Custom Responsive Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Animation Delays */
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .min-h-screen {
+            min-height: 100vh;
+        }
+
+        .backdrop-blur-sm {
+            backdrop-filter: blur(4px);
+        }
+
+        /* Responsive Utilities */
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            .process-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center bg-gradient-subtle overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0 bg-cover bg-center opacity-10" style="background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1200 800%22><defs><linearGradient id=%22grad%22 x1=%220%25%22 y1=%220%25%22 x2=%22100%25%22 y2=%22100%25%22><stop offset=%220%25%22 style=%22stop-color:%23059669;stop-opacity:0.1%22/><stop offset=%22100%25%22 style=%22stop-color:%233b82f6;stop-opacity:0.1%22/></linearGradient></defs><rect width=%221200%22 height=%22800%22 fill=%22url(%23grad)%22/></svg>')"></div>
+        
+        <!-- Gradient Overlay -->
+        <div class="absolute inset-0 bg-gradient-hero opacity-5"></div>
+        
+        <!-- Content -->
+        <div class="relative z-10 container mx-auto px-6 text-center">
+            <div class="max-w-4xl mx-auto animate-fade-in">
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 bg-gradient-text leading-tight">
+                    Doe Fácil
+                </h1>
+                
+                <p class="text-xl md:text-2xl text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed">
+                    Conectamos empresas comprometidas com pessoas que realmente precisam. 
+                    <span class="font-semibold text-foreground"> Doar nunca foi tão simples, seguro e transparente.</span>
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
+                    <button class="btn btn-hero btn-lg">
+                        Quero Doar Agora
+                    </button>
+                    <button class="btn btn-outline btn-lg border-primary text-primary hover-primary">
+                        Preciso de Ajuda
+                    </button>
+                </div>
+                
+                <!-- Stats -->
+                <div class="stats-grid mt-16 animate-scale-in">
+                    <div class="card p-6 text-center backdrop-blur-sm" style="background-color: hsla(var(--card), 0.5);">
+                        <div class="text-3xl font-bold text-primary mb-2">50+</div>
+                        <div class="text-sm text-muted-foreground">Toneladas doadas</div>
+                        <div class="text-xs text-muted-foreground">último trimestre</div>
+                    </div>
+                    <div class="card p-6 text-center backdrop-blur-sm" style="background-color: hsla(var(--card), 0.5);">
+                        <div class="text-3xl font-bold text-secondary mb-2">100%</div>
+                        <div class="text-sm text-muted-foreground">Transparência</div>
+                        <div class="text-xs text-muted-foreground">total do processo</div>
+                    </div>
+                    <div class="card p-6 text-center backdrop-blur-sm" style="background-color: hsla(var(--card), 0.5);">
+                        <div class="text-3xl font-bold text-primary mb-2">1 Click</div>
+                        <div class="text-sm text-muted-foreground">Para transformar</div>
+                        <div class="text-xs text-muted-foreground">uma vida</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Decorative Elements -->
+        <div class="absolute top-20 left-10 w-20 h-20 rounded-full blur-xl" style="background-color: hsla(var(--primary), 0.1);"></div>
+        <div class="absolute bottom-20 right-10 w-32 h-32 rounded-full blur-xl" style="background-color: hsla(var(--secondary), 0.1);"></div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20" style="background-color: hsl(var(--background));">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 animate-fade-in">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 text-foreground">
+                    Como o Doe Fácil Funciona
+                </h2>
+                <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                    Um ecossistema de confiança que garante que cada doação tenha um destino justo e verdadeiro
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <div class="card p-8 transition-smooth hover:shadow-medium animate-scale-in group">
+                    <!-- Icon -->
+                    <div class="w-20 h-20 rounded-2xl bg-gradient-primary p-4 mb-6 shadow-soft transition-spring group-hover:scale-110">
+                        <div class="w-full h-full bg-white bg-opacity-90 rounded-lg flex items-center justify-center text-green-700 font-bold text-2xl">🛡️</div>
+                    </div>
+                    
+                    <!-- Content -->
+                    <h3 class="text-2xl font-bold mb-4 text-foreground group-hover:text-primary transition-smooth">
+                        Curadoria Rigorosa
+                    </h3>
+                    <p class="text-muted-foreground leading-relaxed">
+                        Apenas empresas verificadas podem doar e beneficiários passam por avaliação criteriosa. Sua doação chega ao destino certo.
+                    </p>
+                </div>
+
+                <div class="card p-8 transition-smooth hover:shadow-medium animate-scale-in delay-200 group">
+                    <!-- Icon -->
+                    <div class="w-20 h-20 rounded-2xl bg-gradient-secondary p-4 mb-6 shadow-soft transition-spring group-hover:scale-110">
+                        <div class="w-full h-full bg-white bg-opacity-90 rounded-lg flex items-center justify-center text-blue-700 font-bold text-2xl">🌐</div>
+                    </div>
+                    
+                    <!-- Content -->
+                    <h3 class="text-2xl font-bold mb-4 text-foreground group-hover:text-primary transition-smooth">
+                        Rede de Confiança
+                    </h3>
+                    <p class="text-muted-foreground leading-relaxed">
+                        Conectamos empresas sérias com pessoas e instituições que realmente precisam. Somos mais que uma ponte, somos uma rede.
+                    </p>
+                </div>
+
+                <div class="card p-8 transition-smooth hover:shadow-medium animate-scale-in delay-400 group">
+                    <!-- Icon -->
+                    <div class="w-20 h-20 rounded-2xl bg-gradient-hero p-4 mb-6 shadow-soft transition-spring group-hover:scale-110">
+                        <div class="w-full h-full bg-white bg-opacity-90 rounded-lg flex items-center justify-center text-green-700 font-bold text-2xl">📊</div>
+                    </div>
+                    
+                    <!-- Content -->
+                    <h3 class="text-2xl font-bold mb-4 text-foreground group-hover:text-primary transition-smooth">
+                        Transparência Total
+                    </h3>
+                    <p class="text-muted-foreground leading-relaxed">
+                        Relatórios de impacto em tempo real e acompanhamento contínuo. Você vê exatamente onde sua doação faz a diferença.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Process Steps -->
+            <div class="mt-20 bg-gradient-subtle rounded-3xl p-8 md:p-12">
+                <h3 class="text-3xl font-bold text-center mb-12 text-foreground">
+                    Processo Simples e Seguro
+                </h3>
+                
+                <div class="process-grid">
+                    <div class="text-center animate-fade-in">
+                        <div class="w-16 h-16 bg-gradient-primary rounded-full flex items-center justify-center text-white font-bold text-xl mx-auto mb-4 shadow-medium">
+                            1
+                        </div>
+                        <h4 class="text-lg font-semibold mb-2 text-foreground">Cadastro</h4>
+                        <p class="text-sm text-muted-foreground">Empresa ou beneficiário se cadastra na plataforma</p>
+                    </div>
+
+                    <div class="text-center animate-fade-in delay-100">
+                        <div class="w-16 h-16 bg-gradient-primary rounded-full flex items-center justify-center text-white font-bold text-xl mx-auto mb-4 shadow-medium">
+                            2
+                        </div>
+                        <h4 class="text-lg font-semibold mb-2 text-foreground">Verificação</h4>
+                        <p class="text-sm text-muted-foreground">Nossa equipe faz a curadoria e validação</p>
+                    </div>
+
+                    <div class="text-center animate-fade-in delay-200">
+                        <div class="w-16 h-16 bg-gradient-primary rounded-full flex items-center justify-center text-white font-bold text-xl mx-auto mb-4 shadow-medium">
+                            3
+                        </div>
+                        <h4 class="text-lg font-semibold mb-2 text-foreground">Conexão</h4>
+                        <p class="text-sm text-muted-foreground">Conectamos doadores com necessidades reais</p>
+                    </div>
+
+                    <div class="text-center animate-fade-in delay-300">
+                        <div class="w-16 h-16 bg-gradient-primary rounded-full flex items-center justify-center text-white font-bold text-xl mx-auto mb-4 shadow-medium">
+                            4
+                        </div>
+                        <h4 class="text-lg font-semibold mb-2 text-foreground">Impacto</h4>
+                        <p class="text-sm text-muted-foreground">Acompanhamos e relatamos o resultado</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="py-20 bg-gradient-subtle">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 animate-fade-in">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 text-foreground">
+                    Nosso Impacto Real
+                </h2>
+                <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                    Números que representam vidas transformadas e esperança renovada através da sua generosidade
+                </p>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid mb-16">
+                <div class="card p-8 text-center transition-smooth hover:shadow-medium animate-scale-in group">
+                    <div class="text-4xl md:text-5xl font-bold mb-2 bg-gradient-text inline-block group-hover:scale-110 transition-spring">
+                        50+
+                    </div>
+                    <div class="text-lg font-semibold text-primary mb-1">
+                        Toneladas
+                    </div>
+                    <div class="text-foreground font-medium mb-2">
+                        de alimentos doados
+                    </div>
+                    <div class="text-sm text-muted-foreground">
+                        apenas no último trimestre
+                    </div>
+                </div>
+
+                <div class="card p-8 text-center transition-smooth hover:shadow-medium animate-scale-in delay-100 group">
+                    <div class="text-4xl md:text-5xl font-bold mb-2 bg-gradient-text inline-block group-hover:scale-110 transition-spring">
+                        1000+
+                    </div>
+                    <div class="text-lg font-semibold text-primary mb-1">
+                        Famílias
+                    </div>
+                    <div class="text-foreground font-medium mb-2">
+                        beneficiadas diretamente
+                    </div>
+                    <div class="text-sm text-muted-foreground">
+                        com acompanhamento contínuo
+                    </div>
+                </div>
+
+                <div class="card p-8 text-center transition-smooth hover:shadow-medium animate-scale-in delay-200 group">
+                    <div class="text-4xl md:text-5xl font-bold mb-2 bg-gradient-text inline-block group-hover:scale-110 transition-spring">
+                        200+
+                    </div>
+                    <div class="text-lg font-semibold text-primary mb-1">
+                        Empresas
+                    </div>
+                    <div class="text-foreground font-medium mb-2">
+                        parceiras verificadas
+                    </div>
+                    <div class="text-sm text-muted-foreground">
+                        comprometidas com o impacto social
+                    </div>
+                </div>
+
+                <div class="card p-8 text-center transition-smooth hover:shadow-medium animate-scale-in delay-300 group">
+                    <div class="text-4xl md:text-5xl font-bold mb-2 bg-gradient-text inline-block group-hover:scale-110 transition-spring">
+                        95%
+                    </div>
+                    <div class="text-lg font-semibold text-primary mb-1">
+                        Satisfação
+                    </div>
+                    <div class="text-foreground font-medium mb-2">
+                        dos usuários da plataforma
+                    </div>
+                    <div class="text-sm text-muted-foreground">
+                        avaliação de confiança e transparência
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonial Section -->
+            <div class="card p-8 md:p-12 shadow-medium animate-fade-in">
+                <div class="max-w-4xl mx-auto text-center">
+                    <div class="text-6xl mb-4" style="color: hsla(var(--primary), 0.2);">"</div>
+                    <blockquote class="text-2xl md:text-3xl font-medium text-foreground mb-6 leading-relaxed">
+                        O Doe Fácil mudou nossa realidade. Não somos apenas uma ponte, somos uma rede de confiança que transforma vidas todos os dias.
+                    </blockquote>
+                    <div class="text-muted-foreground">
+                        <p class="font-semibold">Equipe Doe Fácil</p>
+                        <p class="text-sm">Missão: Facilitar o bem</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Call to Action -->
+            <div class="text-center mt-16 animate-fade-in">
+                <h3 class="text-3xl font-bold mb-6 text-foreground">
+                    Doe com Consciência. Receba com Dignidade.
+                </h3>
+                <p class="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
+                    Com tecnologia, empatia e responsabilidade social, tornamos o bem mais acessível, mais rápido e mais eficiente.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button class="btn btn-gradient btn-lg">
+                        Fazer Primeira Doação
+                    </button>
+                    <button class="btn btn-outline btn-lg border-secondary text-secondary hover-secondary">
+                        Ver Relatórios de Impacto
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="card py-12 border-t" style="border-radius: 0;">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Logo and Description -->
+                <div class="md:col-span-2">
+                    <h3 class="text-2xl font-bold mb-4 bg-gradient-text">
+                        Doe Fácil
+                    </h3>
+                    <p class="text-muted-foreground mb-4 leading-relaxed">
+                        Conectamos empresas comprometidas com pessoas que realmente precisam. 
+                        Transformar vidas agora é só questão de um clique.
+                    </p>
+                    <div class="text-sm text-muted-foreground">
+                        <p>✓ 100% transparente</p>
+                        <p>✓ Curadoria rigorosa</p>
+                        <p>✓ Impacto mensurado</p>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-semibold mb-4 text-foreground">Links Rápidos</h4>
+                    <ul class="space-y-2 text-sm text-muted-foreground">
+                        <li><a href="#" class="hover:text-primary transition-smooth">Como Funciona</a></li>
+                        <li><a href="#" class="hover:text-primary transition-smooth">Para Empresas</a></li>
+                        <li><a href="#" class="hover:text-primary transition-smooth">Para Beneficiários</a></li>
+                        <li><a href="#" class="hover:text-primary transition-smooth">Relatórios</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="font-semibold mb-4 text-foreground">Contato</h4>
+                    <ul class="space-y-2 text-sm text-muted-foreground">
+                        <li>contato@doefacil.com</li>
+                        <li>(11) 9999-9999</li>
+                        <li>São Paulo, SP</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-8 text-center" style="border-top: 1px solid hsla(var(--border), 0.2);">
+                <p class="text-sm text-muted-foreground">
+                    © 2024 Doe Fácil. Todos os direitos reservados. Facilitar o bem é nossa missão.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for interactions -->
+    <script>
+        // Add smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add click handlers for buttons
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function() {
+                console.log('Button clicked:', this.textContent.trim());
+                
+                // Simple alert for demonstration
+                if (this.textContent.includes('Doar')) {
+                    alert('Redirecionando para página de doação...');
+                } else if (this.textContent.includes('Ajuda')) {
+                    alert('Redirecionando para formulário de ajuda...');
+                } else if (this.textContent.includes('Relatórios')) {
+                    alert('Abrindo relatórios de impacto...');
+                } else {
+                    alert('Funcionalidade em desenvolvimento!');
+                }
+            });
+        });
+
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all elements that should animate
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Dark mode toggle (optional)
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark');
+            localStorage.setItem('darkMode', document.body.classList.contains('dark'));
+        }
+
+        // Load dark mode preference
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.body.classList.add('dark');
+        }
+
+        // Add keyboard accessibility
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Tab') {
+                document.body.classList.add('keyboard-navigation');
+            }
+        });
+
+        document.addEventListener('mousedown', function() {
+            document.body.classList.remove('keyboard-navigation');
+        });
+    </script>
+</body>
+</html> 
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Doe Fácil - Transformando Vidas com Um Clique</title>
+    <meta name="description" content="Conectamos empresas comprometidas com pessoas que realmente precisam. Doar nunca foi tão simples, seguro e transparente." />
+    <meta name="author" content="Doe Fácil" />
+
+    <meta property="og:title" content="Doe Fácil - Transformando Vidas com Um Clique" />
+    <meta property="og:description" content="Conectamos empresas comprometidas com pessoas que realmente precisam. Doar nunca foi tão simples, seguro e transparente." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@lovable_dev" />
+    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
